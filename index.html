@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DataBridge | CSV reconciliation</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="logo">⇄</span><strong>DataBridge</strong><span class="tag">RECONCILIATION WORKSPACE</span></div><div class="head-actions"><span class="privacy">● Local processing</span><button id="demo">Load demo ↗</button></div></header>
+<main><section class="intro"><div><div class="eyebrow">DATA QUALITY / COMPARE</div><h1>Two datasets.<br><em>One clear answer.</em></h1></div><div class="intro-note">Compare exports by a unique record key, reveal missing records and inspect exactly which values changed.</div></section>
+<section class="bridge">
+<label class="dataset source" for="fileA"><span class="eyebrow">01 / SOURCE</span><b id="nameA">Choose source CSV</b><span id="metaA">Original dataset</span><div class="fileicon">↥</div><input id="fileA" type="file" accept=".csv,text/csv"></label>
+<div class="connector"><div class="circle">⇄</div><span>MATCH BY KEY</span><select id="key" aria-label="Unique key"><option value="">Select key</option></select><button class="primary" id="run">Compare datasets</button></div>
+<label class="dataset target" for="fileB"><span class="eyebrow">02 / TARGET</span><b id="nameB">Choose target CSV</b><span id="metaB">Updated dataset</span><div class="fileicon">↥</div><input id="fileB" type="file" accept=".csv,text/csv"></label>
+</section><div id="notice" role="status"></div>
+<section class="metrics" id="metrics"></section>
+<section class="work"><div class="results"><div class="panelhead"><div><span class="eyebrow">03 / REVIEW</span><h2>Reconciliation results</h2></div><button id="export">Export CSV ↗</button></div><div class="controls"><div id="filters"></div><input id="search" placeholder="Find record key..." aria-label="Search record keys"></div><div class="tablewrap"><table><thead><tr><th>RECORD KEY</th><th>STATUS</th><th>CHANGED FIELDS</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><span id="pageInfo"></span><div><button id="prev">←</button><button id="next">→</button></div></div></div>
+<aside class="inspect"><div class="panelhead"><div><span class="eyebrow">04 / INSPECT</span><h2 id="detailTitle">Record detail</h2></div><span id="detailStatus"></span></div><div id="schema"></div><div id="detail"></div></aside></section>
+<footer>DataBridge · CSV reconciliation <span>Exact text comparison · No uploads to a server</span></footer></main><script src="engine.js"></script><script src="app.js"></script></body></html>
+
+

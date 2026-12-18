@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict"),E=require("./engine");
+const a=E.parseCSV('id,name,value\r\n1,"Hello, world",10\r\n2,"multi\nline",20\r\n3,"a ""quote""",30');
+const b=E.parseCSV('id,name,value,new\n1,"Hello, world",10,x\n2,"multi\nline",25,y\n4,new,5,z');
+assert.equal(a.records[0].name,"Hello, world");
+assert.equal(a.records[1].name,"multi\nline");
+assert.equal(a.records[2].name,'a "quote"');
+let result=E.reconcile(a,b,"id");
+assert.deepEqual(result.results.map(r=>r.status),["MATCHED","CHANGED","REMOVED","ADDED"]);
+assert.deepEqual(result.results[1].changes,["value"]);
+assert.deepEqual(result.targetOnly,["new"]);
+assert.throws(()=>E.parseCSV("id,x\n1"));
+assert.throws(()=>E.parseCSV('id,x\n1,"broken'));
+assert.throws(()=>E.reconcile(E.parseCSV("id,x\n1,a\n1,b"),b,"id"));
+assert.throws(()=>E.reconcile(E.parseCSV("id,x\n,a"),b,"id"));
+assert.ok(E.exportCSV([{id:"=1+1",status:"ADDED",changes:[]}],"id").includes("'=1+1"));
+console.log("11 reconciliation assertions passed.");
